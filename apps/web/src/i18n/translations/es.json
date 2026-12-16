@@ -23421,5 +23421,17 @@
   "020d18c320e5dd3f": "Bajar",
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " en caché"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Salida: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Salida: ", ["tokens"]],
+  "b1f4850ddbbfd797": "No hay actividad reciente",
+  "c52d5913d1c30061": "No hay hilos con este estado",
+  "a842a92963e13144": "Todos",
+  "274667272e686a11": "Requieren tu atención",
+  "e63a74b34fa95b4c": "En curso",
+  "7fc90915ed494d3a": "Completados",
+  "b471c2da7b79a5a9": "Fallidos",
+  "f604ed05d7342e92": "Volver a la barra lateral habitual",
+  "481c4287ed5320ed": "Ayer",
+  "20ba2deeec2a9003": "Anteriores",
+  "7dd56317c9f97cb2": "Vista de actividad",
+  "7f4b3baaf687d4f2": "Vista de actividad"
 }

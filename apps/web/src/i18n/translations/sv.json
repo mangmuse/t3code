@@ -23262,5 +23262,17 @@
   "020d18c320e5dd3f": "Flytta ned",
   "f706aecb14cff5d5": ["Indata: ", ["tokens"], ", ", ["cached"], " cachade"],
   "4dfea773d58f15a8": ["Indata: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]],
+  "b1f4850ddbbfd797": "Ingen ny aktivitet",
+  "c52d5913d1c30061": "Inga trådar har denna status",
+  "a842a92963e13144": "Alla",
+  "274667272e686a11": "Väntar på svar",
+  "e63a74b34fa95b4c": "Pågår",
+  "7fc90915ed494d3a": "Slutförda",
+  "b471c2da7b79a5a9": "Misslyckade",
+  "f604ed05d7342e92": "Återgå till det vanliga sidofältet",
+  "481c4287ed5320ed": "I går",
+  "20ba2deeec2a9003": "Tidigare",
+  "7dd56317c9f97cb2": "Aktivitetsvy",
+  "7f4b3baaf687d4f2": "Aktivitetsvy"
 }

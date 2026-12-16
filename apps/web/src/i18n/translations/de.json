@@ -23491,5 +23491,17 @@
   "020d18c320e5dd3f": "Nach unten",
   "f706aecb14cff5d5": ["Eingabe: ", ["tokens"], ", ", ["cached"], " im Cache"],
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
+  "b1f4850ddbbfd797": "Keine aktuellen Aktivitäten",
+  "c52d5913d1c30061": "Keine Threads mit diesem Status",
+  "a842a92963e13144": "Alle",
+  "274667272e686a11": "Eingabe nötig",
+  "e63a74b34fa95b4c": "In Arbeit",
+  "7fc90915ed494d3a": "Abgeschlossen",
+  "b471c2da7b79a5a9": "Fehlgeschlagen",
+  "f604ed05d7342e92": "Zur normalen Seitenleiste zurückkehren",
+  "481c4287ed5320ed": "Gestern",
+  "20ba2deeec2a9003": "Früher",
+  "7dd56317c9f97cb2": "Aktivitätsansicht",
+  "7f4b3baaf687d4f2": "Aktivitätsansicht"
 }

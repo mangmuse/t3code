@@ -23528,5 +23528,17 @@
   "020d18c320e5dd3f": "Descendre",
   "f706aecb14cff5d5": ["Entrée : ", ["tokens"], ", ", ["cached"], " en cache"],
   "4dfea773d58f15a8": ["Entrée : ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]],
+  "b1f4850ddbbfd797": "Aucune activité récente",
+  "c52d5913d1c30061": "Aucun fil avec ce statut",
+  "a842a92963e13144": "Tous",
+  "274667272e686a11": "Action requise",
+  "e63a74b34fa95b4c": "En cours",
+  "7fc90915ed494d3a": "Terminés",
+  "b471c2da7b79a5a9": "En échec",
+  "f604ed05d7342e92": "Revenir à la barre latérale habituelle",
+  "481c4287ed5320ed": "Hier",
+  "20ba2deeec2a9003": "Plus tôt",
+  "7dd56317c9f97cb2": "Vue d’activité",
+  "7f4b3baaf687d4f2": "Vue d’activité"
 }

@@ -23429,5 +23429,17 @@
   "020d18c320e5dd3f": "Mover para baixo",
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " em cache"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Saída: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Saída: ", ["tokens"]],
+  "b1f4850ddbbfd797": "Nenhuma atividade recente",
+  "c52d5913d1c30061": "Nenhuma conversa com este status",
+  "a842a92963e13144": "Todas",
+  "274667272e686a11": "Aguardando resposta",
+  "e63a74b34fa95b4c": "Em andamento",
+  "7fc90915ed494d3a": "Concluídas",
+  "b471c2da7b79a5a9": "Com falha",
+  "f604ed05d7342e92": "Voltar à barra lateral padrão",
+  "481c4287ed5320ed": "Ontem",
+  "20ba2deeec2a9003": "Anteriores",
+  "7dd56317c9f97cb2": "Visualização de atividade",
+  "7f4b3baaf687d4f2": "Visualização de atividade"
 }
