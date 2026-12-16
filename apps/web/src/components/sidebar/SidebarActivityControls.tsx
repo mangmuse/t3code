@@ -1,6 +1,5 @@
 import { T, useGT } from "gt-react";
-import { ChevronDownIcon, XIcon } from "lucide-react";
-import { SidebarHeaderIconButton } from "./SidebarThreadHeader";
+import { ChevronDownIcon } from "lucide-react";
 import { Button } from "../ui/button";
 import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "../ui/menu";
 import { activityFilters, type ActivityDay, type ActivityFilter } from "./sidebarActivity";
@@ -9,12 +8,10 @@ export function SidebarActivityControls({
   filter,
   counts,
   onFilter,
-  onClose,
 }: {
   filter: ActivityFilter;
   counts: Readonly<Record<ActivityFilter, number>>;
   onFilter: (filter: ActivityFilter) => void;
-  onClose: () => void;
 }) {
   const gt = useGT();
   const labels = {
@@ -52,9 +49,6 @@ export function SidebarActivityControls({
           </MenuRadioGroup>
         </MenuPopup>
       </Menu>
-      <SidebarHeaderIconButton label={gt`Return to the regular sidebar`} onClick={onClose}>
-        <XIcon />
-      </SidebarHeaderIconButton>
     </div>
   );
 }

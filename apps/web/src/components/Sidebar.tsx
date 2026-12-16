@@ -3555,11 +3555,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         fixedHeader={
           <SidebarGroup className="z-[1]">
             <SidebarThreadHeader
-              hasProjects={projectGroups.length > 0 || threads.length > 0 || activityEnabled}
+              activityEnabled={activityEnabled}
+              onToggleActivity={() => changeActivityView(!activityEnabled)}
+              hasProjects={projectGroups.length > 0}
               projectScope={
                 <SidebarProjectScopeMenu
-                  activityEnabled={activityEnabled}
-                  onShowActivity={() => changeActivityView(true)}
                   scopeGroups={scopeGroups}
                   scopedProjectGroups={scopedProjectGroups}
                   projectScopeKeys={projectScopeKeys}
@@ -3601,7 +3601,6 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               <SidebarActivityControls
                 filter={activityFilter}
                 counts={activity.counts}
-                onClose={() => changeActivityView(false)}
                 onFilter={(filter) => {
                   clearSelection();
                   setActivityFilter(filter);

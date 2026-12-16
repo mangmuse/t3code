@@ -385,8 +385,7 @@ describe("sidebar render isolation", () => {
     expect(rowRenders() - beforeOpen, "opening Projects menu re-rendered thread rows").toBe(0);
 
     const mountedOnOpen = document.querySelectorAll('[data-slot="combobox-item"]');
-    // Add project, Activity view, All projects, then the project rows.
-    expect(mountedOnOpen[0]?.getAttribute("aria-setsize")).toBe(String(projects.length + 3));
+    expect(mountedOnOpen[0]?.getAttribute("aria-setsize")).toBe("122");
     expect(requestedMenuProjectCwds().size).toBeLessThan(mountedOnOpen.length);
 
     // Highlight an early option via keyboard before manually scrolling far away;

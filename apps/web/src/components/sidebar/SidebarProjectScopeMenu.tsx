@@ -6,7 +6,7 @@ import type {
   ResolvedKeybindingsConfig,
 } from "@t3tools/contracts";
 import { T, useGT } from "gt-react";
-import { ActivityIcon, CheckIcon, FolderIcon, FolderPlusIcon, SettingsIcon } from "lucide-react";
+import { CheckIcon, FolderIcon, FolderPlusIcon, SettingsIcon } from "lucide-react";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
@@ -40,7 +40,6 @@ import { TooltipScrollDismissArea } from "../ui/tooltip";
 import { SidebarHeaderIconButton } from "./SidebarThreadHeader";
 
 const ALL_PROJECTS_SCOPE_VALUE = "all";
-const ACTIVITY_SCOPE_VALUE = "activity";
 
 const EMPTY_PROJECT_GROUP_MAP: ReadonlyMap<string, SidebarProjectSnapshot> = new Map();
 const EMPTY_STRING_SET: ReadonlySet<string> = new Set();
@@ -66,8 +65,6 @@ function ProjectScopeRowIcon(props: {
 }
 
 export interface SidebarProjectScopeMenuProps {
-  readonly activityEnabled: boolean;
-  readonly onShowActivity: () => void;
   readonly scopeGroups: readonly SidebarProjectSnapshot[];
   readonly scopedProjectGroups: readonly SidebarProjectSnapshot[];
   readonly projectScopeKeys: readonly string[];
@@ -86,8 +83,6 @@ export interface SidebarProjectScopeMenuProps {
  * list work out of `Sidebar` so opening or filtering never re-renders thread rows.
  */
 export function SidebarProjectScopeMenu({
-  activityEnabled,
-  onShowActivity,
   scopeGroups,
   scopedProjectGroups,
   projectScopeKeys,
@@ -117,7 +112,6 @@ export function SidebarProjectScopeMenu({
   // without allocating row maps or search sets.
   const baseKeys: readonly string[] = [
     ADD_PROJECT_SCOPE_ITEM_VALUE,
-    ACTIVITY_SCOPE_VALUE,
     ALL_PROJECTS_SCOPE_VALUE,
     ...scopeGroups.map((project) => project.projectKey),
   ];
@@ -132,9 +126,8 @@ export function SidebarProjectScopeMenu({
     ? new Set(projectScopeKeys)
     : EMPTY_STRING_SET;
 
-  const selectedKey = activityEnabled
-    ? ACTIVITY_SCOPE_VALUE
-    : projectScopeKeys.length > 1
+  const selectedKey =
+    projectScopeKeys.length > 1
       ? null
       : (orderedKeys.find((key) => key === (projectScopeKeys[0] ?? ALL_PROJECTS_SCOPE_VALUE)) ??
         ALL_PROJECTS_SCOPE_VALUE);
@@ -147,11 +140,7 @@ export function SidebarProjectScopeMenu({
     !hasPopupContent || normalizedQuery.length === 0
       ? orderedKeys
       : orderedKeys.filter((key) => {
-          if (
-            key === ALL_PROJECTS_SCOPE_VALUE ||
-            key === ACTIVITY_SCOPE_VALUE ||
-            key === ADD_PROJECT_SCOPE_ITEM_VALUE
-          ) {
+          if (key === ALL_PROJECTS_SCOPE_VALUE || key === ADD_PROJECT_SCOPE_ITEM_VALUE) {
             return false;
           }
           const project = projectGroupByScopeKey.get(key);
@@ -164,7 +153,6 @@ export function SidebarProjectScopeMenu({
   const labelForKey = (key: string) => {
     if (key === ADD_PROJECT_SCOPE_ITEM_VALUE) return gt`Add project`;
     if (key === ALL_PROJECTS_SCOPE_VALUE) return gt`All projects`;
-    if (key === ACTIVITY_SCOPE_VALUE) return gt`Activity view`;
     return projectGroupByScopeKey.get(key)?.displayName ?? key;
   };
 
@@ -190,9 +178,7 @@ export function SidebarProjectScopeMenu({
       onOpenAddProject();
       return;
     }
-    if (key === ACTIVITY_SCOPE_VALUE) {
-      onShowActivity();
-    } else if (key === ALL_PROJECTS_SCOPE_VALUE) {
+    if (key === ALL_PROJECTS_SCOPE_VALUE) {
       onSetProjectScopeKeys([]);
     } else {
       onSetProjectScopeKeys([key]);
@@ -200,7 +186,6 @@ export function SidebarProjectScopeMenu({
   };
 
   const listExtraData = {
-    activityEnabled,
     projectScopeKeys,
     showProjectEnvironments,
     primaryEnvironmentId,
@@ -242,7 +227,6 @@ export function SidebarProjectScopeMenu({
         if (
           key !== ADD_PROJECT_SCOPE_ITEM_VALUE &&
           key !== ALL_PROJECTS_SCOPE_VALUE &&
-          key !== ACTIVITY_SCOPE_VALUE &&
           eventDetails.event instanceof MouseEvent &&
           eventDetails.event.shiftKey
         ) {
@@ -377,7 +361,9 @@ export function SidebarProjectScopeMenu({
               );
             }
             const project = projectGroupByScopeKey.get(key) ?? null;
-            const isSelected = project ? projectScopeKeySet.has(key) : key === selectedKey;
+            const isSelected = project
+              ? projectScopeKeySet.has(key)
+              : projectScopeKeys.length === 0;
             return (
               <ComboboxItem
                 key={key}
@@ -401,8 +387,6 @@ export function SidebarProjectScopeMenu({
                       className="size-4 shrink-0"
                       defer
                     />
-                  ) : key === ACTIVITY_SCOPE_VALUE ? (
-                    <ActivityIcon className="size-4 shrink-0" />
                   ) : (
                     <FolderIcon className="size-4 shrink-0" />
                   )}
@@ -449,7 +433,7 @@ export function SidebarProjectScopeMenu({
                     }
                   />
                 ) : (
-                  // Keeps the built-in options as tall as the project rows.
+                  // Keeps "All projects" as tall as the project rows.
                   <span className="ml-auto size-7 shrink-0 sm:size-6" />
                 )}
               </ComboboxItem>

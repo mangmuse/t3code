@@ -41,11 +41,11 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 
 ### Activity view
 
-On web or desktop, open **Projects** next to the sidebar search field and choose **Activity view**. Threads from all projects appear together under **Today**, **Yesterday**, and **Earlier**. Sending a message, starting or finishing a run, or getting a question or approval request moves a thread up. Opening a thread or receiving more text from a running agent leaves its place unchanged.
+On web or desktop, select **Activity view** (the pulse icon just left of **Projects**) in the sidebar. Threads from all projects appear together under **Today**, **Yesterday**, and **Earlier**. Sending a message, starting or finishing a run, or getting a question or approval request moves a thread up. Opening a thread or receiving more text from a running agent leaves its place unchanged.
 
 Use **All** to filter by status. **Needs input** includes approvals. Pinned and working threads follow the same timeline. Snoozed and settled threads stay in their sections under **All**.
 
-Close Activity view with **×** to return to your previous project selection, folders, and manual order. Choosing a project from **Projects** also leaves Activity view.
+Select **Activity view** again to return to your previous project selection, folders, and manual order. Choosing a project from **Projects** also leaves Activity view.
 
 ### Working section (beta)
 
