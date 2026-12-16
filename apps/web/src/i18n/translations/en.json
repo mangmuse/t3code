@@ -23358,5 +23358,16 @@
   ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "215ec8bfe5df602c": "Still inserting skill instructions into this message.",
-  "3f03e263cdc77407": "Send again once they appear in the draft."
+  "3f03e263cdc77407": "Send again once they appear in the draft.",
+  "b1f4850ddbbfd797": "No recent activity",
+  "c52d5913d1c30061": "No threads match this status",
+  "a842a92963e13144": "All",
+  "274667272e686a11": "Needs input",
+  "e63a74b34fa95b4c": "Working",
+  "7fc90915ed494d3a": "Completed",
+  "b471c2da7b79a5a9": "Failed",
+  "481c4287ed5320ed": "Yesterday",
+  "20ba2deeec2a9003": "Earlier",
+  "7f4b3baaf687d4f2": "Activity view",
+  "f604ed05d7342e92": "Return to the regular sidebar"
 }

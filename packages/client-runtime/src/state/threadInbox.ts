@@ -161,8 +161,8 @@ export function sortWorkingThreadsBySend<T extends WorkingSortInput>(threads: re
   return sortNewestFirst(threads, timestamps);
 }
 
-function sortNewestFirst<T extends Pick<EnvironmentThreadShell, "id" | "environmentId">>(
-  threads: readonly T[],
+export function sortNewestFirst<T extends Pick<EnvironmentThreadShell, "id" | "environmentId">>(
+  threads: Iterable<T>,
   timestamps: ReadonlyMap<T, number>,
 ): T[] {
   return [...threads].sort(

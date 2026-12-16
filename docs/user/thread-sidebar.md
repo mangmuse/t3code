@@ -39,6 +39,14 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 - **Undo** (web/desktop): Unpinning, settling, snoozing, archiving, or discarding a draft shows a 5-second **Undo** toast (`mod+z`).
 - **Titles**: Choose **Regenerate title** from a thread's menu, or customize title style in **Settings → Threads → Text generation → Thread title instructions** (global or per-project).
 
+### Activity view
+
+On web or desktop, select **Activity view** (the pulse icon just left of **Projects**) in the sidebar. Threads from all projects appear together under **Today**, **Yesterday**, and **Earlier**. Sending a message, starting or finishing a run, or getting a question or approval request moves a thread up. Opening a thread or receiving more text from a running agent leaves its place unchanged.
+
+Use **All** to filter by status. **Needs input** includes questions, approvals, guest requests, and work that needs your action. Pinned and working threads follow the same timeline. Snoozed and settled threads stay in their sections under **All**.
+
+Select **Activity view** again to return to your previous project selection, folders, and manual order. Choosing a project from **Projects** also leaves Activity view.
+
 ### Working section (beta)
 
 Enabled by default (**Settings → General → Working section**, per device). Unpinned threads that are actively running—or waiting on subagents, watched PRs, or monitors—collapse into a **Working** section below Active, and return to the top of Active when they finish, fail, or need input. Threads in a group (beta) stay with their group in Active or Pinned.

@@ -118,20 +118,26 @@ export function movedThreadCopyKeys(
   return new Set(departed.flatMap((copy) => (listed.has(copy.continuesAs) ? [copy.key] : [])));
 }
 
+type AncestorThread = Pick<
+  EnvironmentThreadShell,
+  "id" | "environmentId" | "lineage" | "delegatedFrom" | "archivedAt"
+>;
+
 // Subagents, side chats and tasks delegated from a listed parent have no list row,
 // so an open one is represented by its nearest listed ancestor. A broken chain
 // (missing or archived parent, cycle) resolves to the thread itself, which then matches no row.
 export function resolveListedAncestorThreadRef(
   ref: ScopedThreadRef,
-  threads: readonly Pick<
-    EnvironmentThreadShell,
-    "id" | "environmentId" | "lineage" | "delegatedFrom" | "archivedAt"
-  >[],
+  threads: readonly AncestorThread[] | ((ref: ScopedThreadRef) => AncestorThread | undefined),
 ): ScopedThreadRef {
-  const findThread = (target: ScopedThreadRef) =>
-    threads.find(
-      (thread) => thread.id === target.threadId && thread.environmentId === target.environmentId,
-    );
+  const findThread =
+    typeof threads === "function"
+      ? threads
+      : (target: ScopedThreadRef) =>
+          threads.find(
+            (thread) =>
+              thread.id === target.threadId && thread.environmentId === target.environmentId,
+          );
   const visited = new Set<string>();
   let current = ref;
   let thread = findThread(current);
@@ -222,7 +228,7 @@ function sideChatRequest(thread: OrchestrationV2ThreadShell): PendingSubagentReq
   return requestOf(thread) ?? (waitsOnUser(thread) ? "user_input" : null);
 }
 
-const asksParent = (thread: OrchestrationV2ThreadShell) =>
+export const asksParent = (thread: OrchestrationV2ThreadShell) =>
   subagentRequest(thread) !== null || sideChatRequest(thread) !== null;
 
 /**

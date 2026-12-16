@@ -23662,5 +23662,16 @@
   ],
   "1d39176684bf17b3": "No se pudieron insertar las instrucciones de la habilidad. Elige un archivo de habilidad local completo y legible.",
   "215ec8bfe5df602c": "Aún se están insertando las instrucciones de la habilidad en este mensaje.",
-  "3f03e263cdc77407": "Vuelve a enviar cuando aparezcan en el borrador."
+  "3f03e263cdc77407": "Vuelve a enviar cuando aparezcan en el borrador.",
+  "b1f4850ddbbfd797": "No hay actividad reciente",
+  "c52d5913d1c30061": "No hay hilos con este estado",
+  "a842a92963e13144": "Todos",
+  "274667272e686a11": "Requieren tu atención",
+  "e63a74b34fa95b4c": "En curso",
+  "7fc90915ed494d3a": "Completados",
+  "b471c2da7b79a5a9": "Fallidos",
+  "481c4287ed5320ed": "Ayer",
+  "20ba2deeec2a9003": "Anteriores",
+  "7f4b3baaf687d4f2": "Vista de actividad",
+  "f604ed05d7342e92": "Volver a la barra lateral habitual"
 }

@@ -46,10 +46,18 @@ import {
   adjacentGroupMembers,
   placePinnedGroups,
 } from "@t3tools/client-runtime/state/thread-groups";
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@t3tools/contracts";
+import {
+  EnvironmentId,
+  ProjectId,
+  ProviderInstanceId,
+  RunId,
+  RuntimeRequestId,
+  ThreadId,
+} from "@t3tools/contracts";
 
 import { DEFAULT_INTERACTION_MODE, DEFAULT_RUNTIME_MODE, type Thread } from "../types";
 import { makeThreadFixture, type ThreadFixtureOverrides } from "../test-fixtures";
+import { buildSidebarActivity, observeSidebarActivity } from "./sidebar/sidebarActivity";
 import { resolveSidebarRouteReveal } from "./sidebar/routeReveal";
 
 const localEnvironmentId = EnvironmentId.make("environment-local");
@@ -497,6 +505,164 @@ describe("unseen completion with background work", () => {
     expect(isSidebarThreadWorking(thread)).toBe(expected.receded);
     expect(resolveThreadStatusPill({ thread })).toMatchObject({ label: expected.pill });
   });
+});
+
+it("keeps questions, approvals and user actions visible across projects as runs start and finish", () => {
+  const date = (day: number, hour: number) => new Date(2026, 11, day, hour);
+  const now = date(16, 18);
+  const at = (hour: number) => DateTime.makeUnsafe(date(16, hour));
+  const { source, environmentId } = makeThreadFixture();
+  const running = {
+    ...source,
+    id: ThreadId.make("running"),
+    projectId: ProjectId.make("project-b"),
+    latestRunId: RunId.make("run"),
+    latestRunRequestedAt: at(8),
+    latestRunStartedAt: at(10),
+    status: "running" as const,
+    updatedAt: at(17),
+  };
+
+  const started = presentThreadShell(environmentId, running);
+  const finished = presentThreadShell(environmentId, {
+    ...running,
+    id: ThreadId.make("done"),
+    projectId: ProjectId.make("project-a"),
+    status: "completed",
+    latestRunCompletedAt: at(12),
+    lastVisitedAt: at(16),
+  });
+  const request = { id: RuntimeRequestId.make("ask"), createdAt: at(14) };
+  const input = presentThreadShell(environmentId, {
+    ...running,
+    id: ThreadId.make("question"),
+    pendingRuntimeRequest: { ...request, kind: "user_input" },
+  });
+  const approval = presentThreadShell(environmentId, {
+    ...running,
+    id: ThreadId.make("approval"),
+    pendingRuntimeRequest: { ...request, kind: "command", createdAt: at(13) },
+  });
+  const action = presentThreadShell(environmentId, {
+    ...running,
+    id: ThreadId.make("login"),
+    pendingBackgroundTasks: [
+      {
+        taskId: "login",
+        kind: "command",
+        awaited: true,
+        needsUserAction: true,
+        needsUserActionAt: date(16, 15).toISOString(),
+      },
+    ],
+  });
+  const older = makeThreadFixture({
+    pinnedAt: date(16, 15).toISOString(),
+    latestUserMessageAt: date(15, 23).toISOString(),
+    updatedAt: date(16, 17).toISOString(),
+  });
+  const rows = [older, started, approval, finished, input, action];
+  const view = buildSidebarActivity(rows, "all", now);
+  expect(view.threads).toEqual([action, input, approval, finished, started, older]);
+  expect(view.counts).toEqual({ all: 6, input: 3, working: 1, completed: 1, failed: 0 });
+  expect(view.details.get(action)?.heading).toBe("today");
+  expect(view.details.get(approval)?.heading).toBeUndefined();
+  expect(view.details.get(older)?.heading).toBe("yesterday");
+  expect(buildSidebarActivity(rows, "input", now).threads).toEqual([action, input, approval]);
+  expect(buildSidebarActivity(rows, "working", now).threads).toEqual([started]);
+  expect(buildSidebarActivity(rows, "completed", now).threads).toEqual([finished]);
+});
+
+it("ignores a legacy server's edit time but counts a separate activity run", () => {
+  const { source, environmentId } = makeThreadFixture();
+  const start = "2026-12-01T12:00:00.000Z";
+  const end = "2026-12-02T12:00:00.000Z";
+  const legacy = presentThreadShell(environmentId, {
+    ...source,
+    latestRunId: RunId.make("legacy"),
+    latestRunStartedAt: DateTime.makeUnsafe(start),
+    status: "completed",
+    updatedAt: DateTime.makeUnsafe("2026-12-03T12:00:00Z"),
+  });
+  const active = presentThreadShell(environmentId, {
+    ...source,
+    id: ThreadId.make("native"),
+    activityRunStatus: "running",
+    activityRunStartedAt: DateTime.makeUnsafe(end),
+  });
+  const view = buildSidebarActivity([legacy, active], "all", new Date(end));
+  expect(view.threads).toEqual([active, legacy]);
+  expect(view.details.get(legacy)?.timestamp).toBe(start);
+  expect(view.details.get(active)?.timestamp).toBe(end);
+});
+
+it("dates an idle parent by its child's actual request, even on first load", () => {
+  const { source, environmentId } = makeThreadFixture();
+  const asked = new Date(2026, 11, 16, 12).toISOString();
+  const parent = presentThreadShell(environmentId, source, "approval");
+  const child = presentThreadShell(environmentId, {
+    ...source,
+    id: ThreadId.make("child"),
+    lineage: {
+      rootThreadId: parent.id,
+      parentThreadId: parent.id,
+      relationshipToParent: "subagent",
+    },
+    status: "running",
+    pendingRuntimeRequest: {
+      id: RuntimeRequestId.make("ask"),
+      kind: "command",
+      createdAt: DateTime.makeUnsafe(asked),
+    },
+  });
+  const arrival = new Date(2026, 11, 17, 13);
+  const first = observeSidebarActivity([parent, child], undefined, arrival.getTime());
+  const view = buildSidebarActivity([parent], "input", arrival, first);
+  expect(view.threads).toEqual([parent]);
+  expect(view.details.get(parent)).toEqual({ heading: "yesterday", timestamp: asked });
+
+  const guest = { ...parent, pendingGuestMessageCount: 1 };
+  const next = observeSidebarActivity([guest, child], first, arrival.getTime());
+  const renamed = observeSidebarActivity(
+    [{ ...guest, title: "Renamed" }, child],
+    next,
+    arrival.getTime() + 1000,
+  );
+  expect(
+    buildSidebarActivity([guest], "input", arrival, renamed).details.get(guest)?.timestamp,
+  ).toBe(arrival.toISOString());
+});
+
+it("dates delegated work from its own start and completion across environments", () => {
+  const parent = makeThreadFixture({ remoteWorking: true });
+  const started = "2026-12-15T09:00:00.000Z";
+  const finished = "2026-12-17T11:00:00.000Z";
+  const child = presentThreadShell(EnvironmentId.make("linked"), {
+    ...parent.source,
+    delegatedFrom: {
+      environmentId: parent.environmentId,
+      threadId: parent.id,
+      title: parent.title,
+    },
+    latestRunId: RunId.make("remote"),
+    latestRunStartedAt: DateTime.makeUnsafe(started),
+    status: "running",
+  });
+  const now = new Date("2026-12-17T13:00:00.000Z");
+  const before = observeSidebarActivity([parent, child], undefined, now.getTime());
+  expect(
+    buildSidebarActivity([parent], "working", now, before).details.get(parent)?.timestamp,
+  ).toBe(started);
+  const idle = { ...parent, remoteWorking: false };
+  const done = presentThreadShell(child.environmentId, {
+    ...child.source,
+    status: "completed",
+    latestRunCompletedAt: DateTime.makeUnsafe(finished),
+  });
+  const after = observeSidebarActivity([idle, done], before, now.getTime());
+  expect(buildSidebarActivity([idle], "all", now, after).details.get(idle)?.timestamp).toBe(
+    finished,
+  );
 });
 
 describe("Working shelf (beta)", () => {
